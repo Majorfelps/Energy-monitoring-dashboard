@@ -1,0 +1,76 @@
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>⚡ DashElétrica</h2>
+      <p>Energy Intelligence</p>
+    </div>
+    
+    <div class="menu">
+      <h3>Medidores</h3>
+      <ul>
+        <li *ngFor="let m of meters" 
+            [class.active]="m.id === selectedMeter?.id"
+            (click)="onMeterSelect(m)">
+          <div class="icon">🏭</div>
+          <div class="info">
+            <strong>{{m.name}}</strong>
+            <span>{{m.location}}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header>
+      <h1>Monitoramento em Tempo Real</h1>
+      <div class="status-badge pulse">
+        📡 Live Data Stream: {{ selectedMeter?.name || 'Carregando...' }}
+      </div>
+    </header>
+
+    <div class="metrics-grid">
+      <!-- Total -->
+      <div class="metric-card">
+        <div class="icon-circle primary">📈</div>
+        <div class="metric-data">
+          <h3>Total Hoje</h3>
+          <p class="value">{{ totalConsumptionToday | number:'1.2-2' }} <span class="unit">kWh</span></p>
+        </div>
+      </div>
+
+      <!-- Pico -->
+      <div class="metric-card">
+        <div class="icon-circle danger">⚡</div>
+        <div class="metric-data">
+          <h3>Pico de Demanda</h3>
+          <p class="value">{{ peakConsumption | number:'1.2-2' }} <span class="unit">kWh</span></p>
+        </div>
+      </div>
+
+      <!-- Média -->
+      <div class="metric-card">
+        <div class="icon-circle warning">⚖️</div>
+        <div class="metric-data">
+          <h3>Média (por leitura)</h3>
+          <p class="value">{{ averageConsumption | number:'1.2-2' }} <span class="unit">kWh</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gráfico Real-Time -->
+    <div class="chart-container">
+      <div class="chart-header">
+        <h3>Curva de Consumo Contínuo</h3>
+        <span class="live-dot">● Ao Vivo</span>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas baseChart
+                [data]="lineChartData"
+                [options]="lineChartOptions"
+                [type]="'line'">
+        </canvas>
+      </div>
+    </div>
+  </main>
+</div>
